@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>詐騙案例分享 - 竹城盾</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  
+  <!-- 頂部導覽列 -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-content">
+        <div class="navbar-brand">
+          <a href="index.html" class="brand-link">
+            <img src="logo.jpg" alt="竹城盾" class="brand-logo-img">
+            <span class="brand-name">竹城盾</span>
+          </a>
+        </div>
+        
+        <div class="navbar-menu">
+          <a href="index.html" class="nav-link">首頁</a>
+          <a href="groups.html" class="nav-link">投資群組</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="share-case.html" class="nav-link">詐騙案例分享</a>
+          <a href="contact.html" class="nav-link">聯絡我們</a>
+          <a href="https://lin.ee/mMBJMvC" target="_blank" rel="noopener noreferrer" class="btn btn-test-group">加入真實測試群組</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-nav-link">首頁</a>
+    <a href="groups.html" class="mobile-nav-link">投資群組</a>
+    <a href="faq.html" class="mobile-nav-link">FAQ</a>
+    <a href="share-case.html" class="mobile-nav-link">詐騙案例分享</a>
+    <a href="contact.html" class="mobile-nav-link">聯絡我們</a>
+    <a href="https://lin.ee/mMBJMvC" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" style="background-color: #FF9800; color: #ffffff; font-weight: 600;">加入真實測試群組</a>
+  </div>
+
+<main class="main-content">
+  <div class="container">
+    
+    <!-- 頁面標題 -->
+    <div class="page-header">
+      <h1 class="page-title">詐騙案例分享</h1>
+      <p class="page-subtitle">分享您的詐騙經歷，幫助更多人避免受騙</p>
+    </div>
+
+    <!-- 詐騙訊息查詢分析 -->
+    <div class="fraud-check-section">
+      <div class="fraud-check-box">
+        <h2 class="section-title">🔍 詐騙訊息即時分析</h2>
+        <p class="check-description">貼上可疑訊息，AI 將自動分析詐騙指數、可能涉及的法律與建議</p>
+        
+        <div class="check-form">
+          <div class="form-group">
+            <label for="message_input" class="form-label">輸入可疑訊息 *</label>
+            <textarea 
+              id="message_input" 
+              class="form-textarea check-textarea" 
+              rows="12" 
+              placeholder="請貼上您收到的可疑訊息內容..."
+              required
+            >【緊急通知🔥】
+
+各位群組成員，我們這邊剛從香港返回，目前已掌握到一檔即將被主力點火的隱藏飆股。這個消息原本只在封閉小圈子流通，但因為老師想幫助更多一般散戶翻身，今天特別破例在免費群公開一次。
+
+大家注意：這檔股票已經連續三天有外資默默吃貨，我們內部量化團隊的 AI 系統已經跑出 97% 的爆發訊號，預估在本週五前會直接拉兩根漲停，甚至不排除週內挑戰 500% 的大波段。這個機會真的非常難得！
+
+⚠️但請務必遵守以下規則：
+
+1. 僅限願意跟單的朋友私訊我 +1  
+
+2. 老師會帶大家完整佈局，不收費、不簽約  
+
+3. **跟單前需先匯 3,000 元作為倉位驗證**（避免亂進亂出影響主力計畫）  
+
+4. 嚴禁把此資訊外流！外流會影響全體獲利！
+
+👉 想翻身的請把握  
+
+👉 名額只有 3 位  
+
+👉 錯過這次真的要等到明年景氣復甦才有機會了  
+
+不要猶豫，人生沒有多少次翻身的機會。晚一步你真的會後悔。</textarea>
+            <small class="form-hint">系統會自動分析訊息內容，評估詐騙風險（上方為範例訊息，可直接修改或清除）</small>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" id="analyzeBtn" class="btn btn-primary btn-large">
+              <span class="btn-icon">🔍</span>
+              開始分析
+            </button>
+            <button type="button" id="clearCheckBtn" class="btn btn-secondary">清除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分析結果彈出框 -->
+    <div id="analysisModal" class="analysis-modal" style="display: none;">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-container">
+        <div class="modal-header-analysis">
+          <h3 class="modal-title">🔍 分析結果</h3>
+          <button type="button" class="modal-close-btn" id="closeModalBtn">&times;</button>
+        </div>
+        
+        <div class="modal-body-analysis">
+          <!-- 詐騙指數 -->
+          <div class="result-item fraud-score-item">
+            <div class="result-label">詐騙指數</div>
+            <div class="fraud-score-display">
+              <span class="score-number" id="fraudScore">-</span>
+              <span class="score-total">/ 100</span>
+              <span class="score-level" id="fraudLevel"></span>
+            </div>
+            <div class="score-bar">
+              <div class="score-bar-fill" id="scoreBarFill"></div>
+            </div>
+          </div>
+
+          <!-- 詐騙類型 -->
+          <div class="result-item">
+            <div class="result-label">詐騙類型</div>
+            <div class="fraud-types-list" id="fraudTypesList"></div>
+          </div>
+
+          <!-- 可能涉及法律 -->
+          <div class="result-item">
+            <div class="result-label">可能涉及法律</div>
+            <div class="laws-list" id="lawsList"></div>
+          </div>
+
+          <!-- 建議 -->
+          <div class="result-item result-suggestion">
+            <div class="result-label">建議</div>
+            <div class="suggestion-content" id="suggestionContent"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer-analysis">
+          <button type="button" class="btn btn-secondary" id="closeModalBtn2">關閉</button>
+          <a href="tel:165" class="btn btn-danger">
+            📞 撥打 165 反詐騙專線
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分享表單區 -->
+    <div class="share-form-section">
+      <div class="share-form-box">
+        <h2 class="section-title">分享您的案例</h2>
+        
+        <!-- 選擇方式 -->
+        <div class="share-method-selector">
+          <div class="method-tabs">
+            <button type="button" class="method-tab active" data-method="form">
+              📝 填寫表單
+            </button>
+            <button type="button" class="method-tab" data-method="dcard">
+              📱 從 Dcard 導入
+            </button>
+            <button type="button" class="method-tab" data-method="facebook">
+              📘 從 Facebook 導入
+            </button>
+          </div>
+        </div>
+
+        <!-- 填寫表單方式 -->
+        <form id="shareForm" class="share-form method-content active" data-method="form">
+          <div class="form-group">
+            <label for="fraud_type" class="form-label">詐騙類型 *</label>
+            <select id="fraud_type" name="fraud_type" class="form-input" required>
+              <option value="">請選擇</option>
+              <option value="投資詐騙">投資詐騙</option>
+              <option value="假客服詐騙">假客服詐騙</option>
+              <option value="購物詐騙">購物詐騙</option>
+              <option value="愛情詐騙">愛情詐騙</option>
+              <option value="中獎詐騙">中獎詐騙</option>
+              <option value="假交友詐騙">假交友詐騙</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="case_title" class="form-label">案例標題 *</label>
+            <input type="text" id="case_title" name="case_title" class="form-input" required placeholder="例如：LINE 群組投資詐騙經歷">
+          </div>
+
+          <div class="form-group">
+            <label for="case_description" class="form-label">詳細描述 *</label>
+            <textarea id="case_description" name="case_description" class="form-textarea" rows="8" required placeholder="請詳細描述您的詐騙經歷，包括：如何接觸到詐騙、詐騙手法、損失金額（如有的話）等..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact_method" class="form-label">接觸管道 *</label>
+              <select id="contact_method" name="contact_method" class="form-input" required>
+                <option value="">請選擇</option>
+                <option value="LINE 群組">LINE 群組</option>
+                <option value="Telegram 群組">Telegram 群組</option>
+                <option value="Facebook 社團">Facebook 社團</option>
+                <option value="電話">電話</option>
+                <option value="簡訊">簡訊</option>
+                <option value="Email">Email</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="loss_amount" class="form-label">損失金額（選填）</label>
+              <input type="number" id="loss_amount" name="loss_amount" class="form-input" placeholder="0" min="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dcard_link" class="form-label">Dcard 文章連結（選填）</label>
+            <input type="url" id="dcard_link" name="dcard_link" class="form-input" placeholder="https://www.dcard.tw/f/...">
+            <small class="form-hint">如果您在 Dcard 上分享過，可以貼上連結</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">匿名分享</label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="anonymous" name="anonymous" checked>
+              <span>匿名分享（不顯示您的任何個人資訊）</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">送出分享</button>
+            <button type="reset" class="btn btn-secondary">清除</button>
+          </div>
+        </form>
+
+        <!-- 從 Dcard 導入方式 -->
+        <div id="dcardImportForm" class="method-content" data-method="dcard" style="display: none;">
+          <div class="dcard-import-form">
+            <p class="import-description">如果您在 Dcard 上分享過詐騙經歷，可以貼上文章連結或內容來快速導入</p>
+            
+            <div class="form-group">
+              <label for="dcard_url_input" class="form-label">Dcard 文章連結 *</label>
+              <input type="url" id="dcard_url_input" class="form-input" placeholder="https://www.dcard.tw/f/..." required>
+              <small class="form-hint">貼上 Dcard 文章連結，系統會自動解析內容</small>
+            </div>
+
+            <div class="form-group">
+              <label for="dcard_content_input" class="form-label">或直接貼上文章內容</label>
+              <textarea id="dcard_content_input" class="form-textarea" rows="10" placeholder="直接貼上您在 Dcard 上分享的內容..."></textarea>
+              <small class="form-hint">如果無法使用連結，可以直接貼上文章內容</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">匿名分享</label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="dcard_anonymous" checked>
+                <span>匿名分享（不顯示您的任何個人資訊）</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="importDcardBtn" class="btn btn-primary btn-large">導入並送出</button>
+              <button type="button" id="clearDcardBtn" class="btn btn-secondary">清除</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 從 Facebook 導入方式 -->
+        <div id="facebookImportForm" class="method-content" data-method="facebook" style="display: none;">
+          <div class="facebook-import-form">
+            <p class="import-description">如果您在 Facebook 上分享過詐騙經歷，可以貼上文章連結或內容來快速導入</p>
+            
+            <div class="form-group">
+              <label for="facebook_url_input" class="form-label">Facebook 文章連結 *</label>
+              <input type="url" id="facebook_url_input" class="form-input" placeholder="https://www.facebook.com/..." required>
+              <small class="form-hint">貼上 Facebook 文章連結，系統會自動解析內容</small>
+            </div>
+
+            <div class="form-group">
+              <label for="facebook_content_input" class="form-label">或直接貼上文章內容</label>
+              <textarea id="facebook_content_input" class="form-textarea" rows="10" placeholder="直接貼上您在 Facebook 上分享的內容..."></textarea>
+              <small class="form-hint">如果無法使用連結，可以直接貼上文章內容</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">匿名分享</label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="facebook_anonymous" checked>
+                <span>匿名分享（不顯示您的任何個人資訊）</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="importFacebookBtn" class="btn btn-primary btn-large">導入並送出</button>
+              <button type="button" id="clearFacebookBtn" class="btn btn-secondary">清除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 其他使用者案例分享 -->
+    <div class="cases-section">
+      <h2 class="section-title">其他使用者的案例分享</h2>
+      
+      <!-- 篩選器 -->
+      <div class="cases-filter">
+        <select id="filterFraudType" class="filter-select">
+          <option value="all">全部類型</option>
+          <option value="投資詐騙">投資詐騙</option>
+          <option value="假客服詐騙">假客服詐騙</option>
+          <option value="購物詐騙">購物詐騙</option>
+          <option value="愛情詐騙">愛情詐騙</option>
+          <option value="中獎詐騙">中獎詐騙</option>
+        </select>
+        <select id="filterContactMethod" class="filter-select">
+          <option value="all">全部管道</option>
+          <option value="LINE 群組">LINE 群組</option>
+          <option value="Telegram 群組">Telegram 群組</option>
+          <option value="Facebook 社團">Facebook 社團</option>
+          <option value="電話">電話</option>
+        </select>
+      </div>
+
+      <!-- 案例列表 -->
+      <div class="cases-list" id="casesList">
+        <!-- 由 JavaScript 動態生成 -->
+      </div>
+    </div>
+
+  </div>
+</main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-title">關於平台</h3>
+          <p class="footer-text">
+            本平台提供公開資訊彙整與反詐騙教育，幫助民眾識別可疑投資群組。
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">重要連結</h3>
+          <ul class="footer-links">
+            <li><a href="terms.html">使用條款</a></li>
+            <li><a href="privacy.html">隱私權政策</a></li>
+            <li><a href="disclaimer.html">免責聲明</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">緊急聯絡</h3>
+          <p class="footer-text">
+            <strong>165 反詐騙專線</strong><br>
+            若懷疑遇到詐騙，請立即撥打
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>重要提醒：</strong>本平台不提供投資建議。若懷疑詐騙，請直撥 165。
+        </p>
+        <p class="footer-copyright">
+          © 2025 竹城盾 投資詐騙資訊查詢平台
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/share-case.js"></script>
+  <script src="assets/js/fraud-check.js"></script>
+</body>
+</html>
+

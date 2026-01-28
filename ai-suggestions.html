@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竹城盾 - AI 決策建議</title>
+  
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Apache ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+  
+  <!-- 頂部導覽列 -->
+  <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2"><img src="logo.jpg" alt="竹城盾" class="h-10 w-auto"><h1 class="text-2xl font-bold text-blue-400">竹城盾</h1></div>
+    <div class="flex items-center gap-6">
+      <a href="index.html" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg text-sm font-semibold transition-colors">
+        🏠 返回民眾端
+      </a>
+      <div id="clock" class="text-slate-300 font-mono"></div>
+      <div class="text-slate-300">後台 Demo</div>
+    </div>
+  </header>
+
+  <!-- AI 決策建議橫條 -->
+  <div id="ai-decision-banner" class="bg-slate-800/50 border-b border-slate-700 px-6 py-3">
+    <!-- 由 JS 動態生成 -->
+  </div>
+
+  <div class="flex">
+    <!-- 左側選單 -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 min-h-screen">
+      <nav class="p-4">
+        <a href="dashboard.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          📊 儀表板 Dashboard
+        </a>
+        <a href="fraud-scripts.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          📋 最新詐騙劇本分析 Fraud Scripts
+        </a>
+        <a href="realtime.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          ⚡ 即時監控 Realtime
+        </a>
+        <a href="keywords.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          🔍 詐騙樣態與關鍵字 Keywords
+        </a>
+        <a href="city.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          🏙️ 城市級成效 City
+        </a>
+        <a href="vector-ai.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          🤖 AI 向量視覺化 Vector AI
+        </a>
+        <a href="citizen-report.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          📱 新竹通民眾分享 Citizen Report
+        </a>
+        <a href="realtime-messages.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors block">
+          📨 即時訊息監控 Messages
+        </a>
+        <a href="ai-suggestions.html" class="nav-link w-full text-left px-4 py-3 rounded-lg mb-2 hover:bg-slate-800 transition-colors active block">
+          💡 AI 決策建議 AI Decisions
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 p-6">
+      <h2 class="text-3xl font-bold mb-6">AI 決策建議 AI Decisions</h2>
+      <p class="text-slate-400 mb-6">基於數據分析的政府決策建議系統</p>
+      
+      <!-- 統計卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="kpi-card">
+          <div class="text-slate-400 text-sm mb-1">總建議數</div>
+          <div class="text-3xl font-bold text-blue-400" id="ai-total-suggestions">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-slate-400 text-sm mb-1">待決策</div>
+          <div class="text-3xl font-bold text-yellow-400" id="ai-pending">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-slate-400 text-sm mb-1">已採納</div>
+          <div class="text-3xl font-bold text-green-400" id="ai-adopted">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-slate-400 text-sm mb-1">處理中</div>
+          <div class="text-3xl font-bold text-cyan-400" id="ai-in-progress">-</div>
+        </div>
+      </div>
+
+      <!-- 圖表區域：三欄顯示 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <!-- 建議分類分布 -->
+        <div class="chart-container">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold">建議分類分布</h3>
+            <button class="fullscreen-btn text-slate-400 hover:text-blue-400 transition-colors" data-chart="chart-ai-category" title="全屏顯示">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="chart-ai-category" class="chart-box"></div>
+        </div>
+
+        <!-- 優先級分布 -->
+        <div class="chart-container lg:col-span-2">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold">優先級分布</h3>
+            <button class="fullscreen-btn text-slate-400 hover:text-blue-400 transition-colors" data-chart="chart-ai-priority" title="全屏顯示">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="chart-ai-priority" class="chart-box"></div>
+        </div>
+      </div>
+
+      <!-- AI 建議列表 -->
+      <div class="chart-container">
+        <h3 class="text-xl font-semibold mb-4">AI 角色建議列表</h3>
+        <div class="mb-4 flex gap-2 flex-wrap">
+          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors active" data-filter="all">
+            全部
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors" data-filter="待處理">
+            待處理
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors" data-filter="審核中">
+            審核中
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors" data-filter="處理中">
+            處理中
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors" data-filter="已採納">
+            已採納
+          </button>
+        </div>
+        <div id="ai-suggestions-list" class="space-y-4">
+          <!-- 由 JS 動態生成 -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="assets/js/fakeData.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/animated-numbers.js"></script>
+  <script src="assets/js/ai-suggestions.js"></script>
+  <script src="assets/js/fullscreen.js"></script>
+  <script src="assets/js/ai-decision-panel.js"></script>
+</body>
+</html>
+

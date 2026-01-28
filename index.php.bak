@@ -1,0 +1,87 @@
+<?php
+// 首頁 - 投資詐騙資訊查詢平台
+$pageTitle = "竹城盾 - 投資詐騙資訊查詢平台";
+include 'includes/navbar.php';
+?>
+
+<main class="main-content">
+  <!-- 歡迎區塊 -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">投資詐騙資訊查詢平台</h1>
+      <p class="hero-subtitle">保護您的財產安全，遠離詐騙陷阱</p>
+    </div>
+  </section>
+
+  <!-- 主要入口卡片 -->
+  <section class="entry-cards">
+    <div class="container">
+      <div class="cards-grid">
+        
+        <!-- 投資群組列表入口 -->
+        <div class="entry-card card-warning">
+          <div class="card-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h2 class="card-title">投資群組列表</h2>
+          <p class="card-description">查詢可疑投資群組資訊，了解風險等級與常見話術</p>
+          <a href="groups.php" class="btn btn-primary">立即查詢</a>
+        </div>
+
+        <!-- FAQ / 反詐騙教學入口 -->
+        <div class="entry-card card-info">
+          <div class="card-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h2 class="card-title">FAQ / 反詐騙知識庫</h2>
+          <p class="card-description">學習防詐技巧，了解常見詐騙手法與應對方式</p>
+          <a href="faq.php" class="btn btn-primary">查看教學</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 警示區塊 -->
+  <section class="warning-section">
+    <div class="container">
+      <div class="warning-box">
+        <div class="warning-icon">⚠️</div>
+        <div class="warning-content">
+          <h3 class="warning-title">重要提醒</h3>
+          <p class="warning-text">
+            本平台僅提供公開資訊彙整與反詐騙教育，<strong>不提供投資建議</strong>。
+            若您懷疑遇到詐騙，請立即撥打 <a href="tel:165" class="warning-link">165 反詐騙專線</a>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 法律聲明 -->
+  <section class="legal-section">
+    <div class="container">
+      <div class="legal-notice">
+        <h3 class="legal-title">法律聲明</h3>
+        <p class="legal-text">
+          本平台僅提供公開資訊彙整與反詐騙教育，不提供投資建議。
+          所有資訊僅供參考，使用者應自行判斷風險。
+          本平台不對任何投資決策或損失負責。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<?php include 'includes/footer.php'; ?>
+

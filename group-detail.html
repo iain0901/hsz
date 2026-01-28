@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>群組詳細資料 - 竹城盾</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  
+  <!-- 頂部導覽列 -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-content">
+        <div class="navbar-brand">
+          <a href="index.html" class="brand-link">
+            <img src="logo.jpg" alt="竹城盾" class="brand-logo-img">
+            <span class="brand-name">竹城盾</span>
+          </a>
+        </div>
+        
+        <div class="navbar-menu">
+          <a href="index.html" class="nav-link">首頁</a>
+          <a href="groups.html" class="nav-link">投資群組</a>
+          <a href="share-case.html" class="nav-link">詐騙案例分享</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="contact.html" class="nav-link">聯絡我們</a>
+          <a href="https://lin.ee/mMBJMvC" target="_blank" rel="noopener noreferrer" class="btn btn-test-group">加入真實測試群組</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-nav-link">首頁</a>
+    <a href="groups.html" class="mobile-nav-link">投資群組</a>
+    <a href="share-case.html" class="mobile-nav-link">詐騙案例分享</a>
+    <a href="faq.html" class="mobile-nav-link">FAQ</a>
+    <a href="contact.html" class="mobile-nav-link">聯絡我們</a>
+    <a href="https://lin.ee/mMBJMvC" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" style="background-color: #FF9800; color: #ffffff; font-weight: 600;">加入真實測試群組</a>
+  </div>
+
+<main class="main-content">
+  <div class="container">
+    
+    <!-- 返回按鈕 -->
+    <div class="back-link">
+      <a href="groups.html" class="btn btn-secondary">← 返回群組列表</a>
+    </div>
+
+    <!-- 群組標題 -->
+    <div class="detail-header" id="detailHeader">
+      <!-- 由 JavaScript 動態生成 -->
+    </div>
+
+    <!-- 群組描述 -->
+    <div class="detail-section">
+      <h2 class="section-title">群組描述</h2>
+      <p class="section-content" id="groupDescription"></p>
+    </div>
+
+    <!-- 常見話術 -->
+    <div class="detail-section">
+      <h2 class="section-title">常見話術</h2>
+      <div class="phrases-list" id="phrasesList">
+        <!-- 由 JavaScript 動態生成 -->
+      </div>
+    </div>
+
+    <!-- AI 分析報告 -->
+    <div class="detail-section ai-analysis-section">
+      <h2 class="section-title">AI 分析報告</h2>
+      <div class="ai-analysis-box">
+        <div class="ai-analysis-content" id="aiAnalysis">
+          <!-- 由 JavaScript 動態生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 行動按鈕 -->
+    <div class="action-buttons">
+      <a href="tel:165" class="btn btn-danger btn-large">
+        📞 撥打 165 反詐騙專線
+      </a>
+      <a href="report.html" class="btn btn-warning btn-large" id="reportBtn">
+        📝 回報此群組
+      </a>
+    </div>
+
+    <!-- 相關提醒 -->
+    <div class="warning-box detail-warning">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-content">
+        <h3 class="warning-title">重要提醒</h3>
+        <ul class="warning-list">
+          <li>任何保證獲利的投資都是詐騙</li>
+          <li>不要提供個人帳號密碼或轉帳</li>
+          <li>遇到可疑情況請立即撥打 165</li>
+          <li>不要點擊不明連結或下載不明檔案</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-title">關於平台</h3>
+          <p class="footer-text">
+            本平台提供公開資訊彙整與反詐騙教育，幫助民眾識別可疑投資群組。
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">重要連結</h3>
+          <ul class="footer-links">
+            <li><a href="terms.html">使用條款</a></li>
+            <li><a href="privacy.html">隱私權政策</a></li>
+            <li><a href="disclaimer.html">免責聲明</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">緊急聯絡</h3>
+          <p class="footer-text">
+            <strong>165 反詐騙專線</strong><br>
+            若懷疑遇到詐騙，請立即撥打
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          <strong>重要提醒：</strong>本平台不提供投資建議。若懷疑詐騙，請直撥 165。
+        </p>
+        <p class="footer-copyright">
+          © 2025 竹城盾 投資詐騙資訊查詢平台
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/group-detail.js"></script>
+</body>
+</html>
+

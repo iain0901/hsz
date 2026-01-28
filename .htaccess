@@ -1,0 +1,21 @@
+# 竹城盾網站配置
+
+# 設置默認首頁（優先使用 HTML）
+DirectoryIndex index.html
+
+# 設置正確的 MIME 類型
+AddType text/html .html
+AddType text/css .css
+AddType application/javascript .js
+AddType application/json .json
+
+# 強制 UTF-8 編碼
+AddDefaultCharset UTF-8
+
+# 啟用 Rewrite Engine（如果需要）
+RewriteEngine On
+
+# 壓縮文件（提升性能，如果支持）
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
